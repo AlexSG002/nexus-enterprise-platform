@@ -332,11 +332,11 @@ Priority: P0.
 
 \- NFR-REL-009: Business events must not be published before the corresponding database transaction is committed.
 
-\- NFR-REL-010: The system should implement the Transactional Outbox pattern for critical event publication.
+\- NFR-REL-010: Critical integration events that support P0 business workflows must use the Transactional Outbox pattern so the event is persisted atomically with the corresponding business change.
 
 
 
-Priority: P1.
+Priority: P0 for NFR-REL-006 through NFR-REL-010 when they support critical P0 business workflows; P1 for other asynchronous integrations and advanced recovery capabilities.
 
 
 

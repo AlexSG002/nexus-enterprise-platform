@@ -960,7 +960,7 @@ The Identity Service will authenticate users and issue signed access tokens.
 
 
 
-The frontend will use these tokens to access protected APIs through the gateway.
+The Angular application will authenticate through the API Gateway and BFF using a secure, session-bound cookie. The BFF will act as the confidential OAuth client, complete the OIDC authorization flow, keep OAuth tokens server-side, and relay access tokens only to approved backend services. Angular must not store or directly manage OAuth access or refresh tokens. State-changing requests must enforce CSRF protection.
 
 
 
