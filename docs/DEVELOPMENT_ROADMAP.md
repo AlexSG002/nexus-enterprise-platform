@@ -452,7 +452,7 @@ Actual compatibility must be verified during infrastructure setup.
 
 
 
-\*\*Status:\*\* In progress.
+\*\*Status:\*\* Complete for M1 readiness.
 
 
 
@@ -478,25 +478,25 @@ Actual compatibility must be verified during infrastructure setup.
 
 \- \[x] Draft DEVELOPMENT\_ROADMAP.md.
 
-\- \[ ] Review SYSTEM\_ARCHITECTURE.md against all accepted ADRs.
+\- [x] Review SYSTEM\_ARCHITECTURE.md against accepted ADRs for contradictions that block M1; track later-phase decisions in their implementation phases.
 
-\- \[ ] Align public and internal API route conventions.
+\- [x] Align tenant-owned public API routes under the organization context; keep internal service communication private and separately authenticated.
 
-\- \[ ] Confirm BFF responsibilities and deployment topology.
+\- [x] Confirm the BFF owns browser sessions and limited frontend composition; business services retain business rules and data.
 
-\- \[ ] Review notification priorities.
+\- [x] Keep in-app notifications P0; defer event infrastructure and Outbox implementation to the event-driven milestone, while requiring Outbox for critical events there.
 
-\- \[ ] Review dashboard and audit ownership.
+\- [x] Keep initial dashboard read composition in the BFF; each service owns its audit records.
 
-\- \[ ] Align security requirements with the implementation strategy.
+\- [x] Align browser authentication with the BFF session model and require service-side authorization for organization resources.
 
-\- \[ ] Review domain model consistency.
+\- [x] Review domain ownership boundaries needed for M1; revalidate detailed domain invariants when each service is implemented.
 
 \- \[ ] Create DEVELOPMENT\_LOG.md.
 
-\- \[ ] Update README.md with the current project status.
+\- [x] Update README.md with the current implementation state and next milestone.
 
-\- \[ ] Commit the documentation changes.
+\- [x] Commit the documentation changes.
 
 
 
@@ -534,7 +534,7 @@ Actual compatibility must be verified during infrastructure setup.
 
 
 
-\*\*Status:\*\* Planned.
+\*\*Status:\*\* Next — M1 not started.
 
 
 
@@ -546,7 +546,7 @@ Actual compatibility must be verified during infrastructure setup.
 
 
 
-Establish a reproducible development environment and initialize the first executable backend service.
+Establish a reproducible development environment and create a minimal, executable Identity Service shell. M1 proves the build, database, migration, test, and CI foundations; it does not implement login.
 
 
 
@@ -590,7 +590,7 @@ Establish a reproducible development environment and initialize the first execut
 
 \- \[ ] Configure Spring Boot dependency management.
 
-\- \[ ] Configure Spring Cloud BOM.
+\- [ ] Defer the Spring Cloud BOM until a Spring Cloud component is introduced; do not add unused platform dependencies in M1.
 
 \- \[ ] Configure the Java compilation baseline.
 
@@ -610,11 +610,11 @@ Establish a reproducible development environment and initialize the first execut
 
 \- \[ ] Configure the PostgreSQL instance.
 
-\- \[ ] Provision the required logical service databases.
+\- [ ] Provision only the Identity Service database and database identity in M1; create other service databases with their respective services in later milestones.
 
-\- \[ ] Configure independent database identities.
+\- [ ] Configure the Identity Service database identity with least privilege.
 
-\- \[ ] Restrict unauthorized cross-service database access.
+\- [ ] Verify that the Identity Service database identity cannot access databases owned by other services; extend the check as services are added.
 
 \- \[ ] Configure persistent volumes.
 
@@ -630,11 +630,11 @@ Establish a reproducible development environment and initialize the first execut
 
 
 
-\- \[ ] Create the Identity Service Maven module.
+\- [ ] Create the Identity Service Maven module under services/identity-service as the first application module.
 
-\- \[ ] Initialize the Spring Boot application.
+\- [ ] Initialize a minimal Spring Boot application in that module; do not build it as a separate project outside the root Maven build.
 
-\- \[ ] Establish the initial hexagonal package structure.
+\- [ ] Establish only the package skeleton needed for the initial application; add domain/use-case adapters when corresponding behavior is implemented.
 
 \- \[ ] Configure database connectivity.
 
@@ -646,7 +646,7 @@ Establish a reproducible development environment and initialize the first execut
 
 \- \[ ] Configure Spring Boot Actuator.
 
-\- \[ ] Implement initial context and persistence integration tests.
+\- [ ] Add a startup/persistence integration check with Testcontainers for the initial migration; no authentication-flow tests are in scope yet.
 
 
 
@@ -680,7 +680,7 @@ Establish a reproducible development environment and initialize the first execut
 
 \- Environment variable template.
 
-\- Executable Identity Service.
+\- Executable Identity Service shell (no user login, OAuth authorization server, or production authentication flow).
 
 \- Initial Flyway migration.
 
@@ -696,19 +696,19 @@ Establish a reproducible development environment and initialize the first execut
 
 \- The repository can be cloned and configured using documented instructions.
 
-\- Required infrastructure starts successfully.
+\- PostgreSQL and the Identity Service database start with the documented local configuration.
 
-\- Identity Service starts successfully.
+\- The minimal Identity Service starts and exposes the configured health endpoints.
 
 \- Database migrations execute correctly.
 
-\- Database access restrictions are verified.
+\- The Identity Service database identity has only its intended database privileges.
 
 \- Health endpoints report the expected status.
 
 \- Maven builds complete successfully.
 
-\- Automated tests pass locally and in CI.
+\- The applicable Maven and Testcontainers checks pass locally and in CI.
 
 \- No credentials are committed to the repository.
 
@@ -719,6 +719,8 @@ Establish a reproducible development environment and initialize the first execut
 
 
 M1 — Reproducible Development Foundation.
+
+M1 excludes functional authentication/login, organization RBAC, Gateway/BFF implementation, Angular, Kafka, and Outbox code. Those belong to later milestones.
 
 
 
@@ -2630,6 +2632,10 @@ Unresolved implementation details may be investigated through a bounded technica
 
 
 
+Apply this checklist in proportion to the task. Documentation-only changes do not need application tests; configuration changes need relevant build or configuration checks; behavior changes need appropriate automated tests.
+
+
+
 A development task is complete when:
 
 
@@ -2644,9 +2650,9 @@ A development task is complete when:
 
 \- Tenant isolation is preserved where required.
 
-\- Relevant unit and integration tests are implemented.
+\- Relevant unit and integration tests are implemented when behavior is changed.
 
-\- Required automated tests pass.
+\- Applicable checks pass; if a check does not apply or is not available yet, the task records the evidence used instead.
 
 \- Architectural constraints are respected.
 
@@ -2656,11 +2662,11 @@ A development task is complete when:
 
 \- Affected documentation is updated.
 
-\- Code has been reviewed.
+\- The change has been reviewed; in a solo project, this includes a deliberate diff review.
 
 \- Changes are committed.
 
-\- Applicable CI checks pass.
+\- Applicable CI checks pass when a CI workflow exists; otherwise the change passes available local checks and CI is added in M1.
 
 
 

@@ -572,31 +572,31 @@ Responsibilities:
 
 Example routing:
 
-
-
 | Route | Destination |
 
 |---|---|
 
-| `/api/v1/auth/\*\*` | Identity Service |
+| /api/v1/auth/** | Identity Service |
 
-| `/api/v1/users/\*\*` | Identity Service |
+| /api/v1/users/** | Identity Service |
 
-| `/api/v1/organizations/\*\*` | Organization Service |
+| /api/v1/organizations/** | Organization Service |
 
-| `/api/v1/members/\*\*` | Organization Service |
+| /api/v1/organizations/{organizationId}/members/** | Organization Service |
 
-| `/api/v1/teams/\*\*` | Organization Service |
+| /api/v1/organizations/{organizationId}/teams/** | Organization Service |
 
-| `/api/v1/customers/\*\*` | CRM Service |
+| /api/v1/organizations/{organizationId}/customers/** | CRM Service |
 
-| `/api/v1/projects/\*\*` | Project Service |
+| /api/v1/organizations/{organizationId}/projects/** | Project Service |
 
-| `/api/v1/tasks/\*\*` | Project Service |
+| /api/v1/organizations/{organizationId}/tasks/** | Project Service |
 
-| `/api/v1/notifications/\*\*` | Notification Service |
+| /api/v1/organizations/{organizationId}/notifications/** | Notification Service |
 
+Tenant-owned API resources use the organization-scoped route shape /api/v1/organizations/{organizationId}/.... The owning service must verify the authenticated user's membership and permission for that organization; supplying an organizationId is never proof of access.
 
+For the initial release, the BFF may compose read-only dashboard data from approved services. No separate dashboard service is introduced initially; complex business rules and authoritative data remain in the owning services.
 
 The gateway must not become the owner of business rules.
 
