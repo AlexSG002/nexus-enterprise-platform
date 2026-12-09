@@ -4,9 +4,9 @@ NEXUS is a multi-tenant SaaS business management platform. Product and architect
 
 ## Current state
 
-The repository currently contains planning and architecture documents plus placeholder directories. It does not yet contain a Maven build, a Spring Boot service, an Angular application, Docker Compose configuration, or a working CI pipeline. These are planned deliverables, not existing capabilities.
+The repository contains the planning documents, a root Maven parent POM, and the Maven Wrapper pinned to 3.9.16. It does not yet contain the Identity Service module, an Angular application, Docker Compose configuration, or a working CI pipeline.
 
-The next milestone is M1 — Reproducible Development Foundation. M1 will establish the root Maven build and wrapper, local PostgreSQL infrastructure, an executable Identity Service shell with its first Flyway migration, integration checks, and CI.
+M1 — Reproducible Development Foundation is in progress. The root Maven parent and Wrapper are ready; the remaining work is the Identity Service shell, local PostgreSQL infrastructure, its first Flyway migration, integration checks, and CI.
 
 M1 does not implement user login or OAuth flows. Those are part of M2.
 
@@ -21,7 +21,7 @@ Work in this order:
 5. Make the service start, apply its first Flyway migration, and expose health checks.
 6. Add the applicable Testcontainers check and GitHub Actions workflow.
 
-Until those files exist, there are no project build or startup commands to run. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
+The root POM can be checked with the Maven Wrapper using the non-recursive validate goal. Service startup commands will be documented after the Identity module exists. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
 
 ## Documentation
 

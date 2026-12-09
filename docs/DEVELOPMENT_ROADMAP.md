@@ -534,7 +534,7 @@ Actual compatibility must be verified during infrastructure setup.
 
 
 
-\*\*Status:\*\* Next — M1 not started.
+\*\*Status:\*\* In progress.
 
 
 
@@ -570,15 +570,15 @@ Establish a reproducible development environment and create a minimal, executabl
 
 
 
-\- \[ ] Install and verify Java 25 LTS.
+\- [x] Install and verify Java 25 LTS.
 
-\- \[ ] Verify Git and Docker availability.
+\- [x] Verify Git and Docker availability.
 
-\- \[ ] Verify Docker Compose.
+\- [x] Verify Docker Compose.
 
-\- \[ ] Validate Maven and Java compatibility.
+\- [x] Validate Maven and Java compatibility.
 
-\- \[ ] Document local development prerequisites.
+\- [x] Document local development prerequisites.
 
 
 
@@ -586,19 +586,19 @@ Establish a reproducible development environment and create a minimal, executabl
 
 
 
-\- \[ ] Create the root Maven parent project.
+\- [x] Create the root Maven parent project using the Spring Boot parent.
 
-\- \[ ] Configure Spring Boot dependency management.
+\- [x] Configure Spring Boot dependency management through the Spring Boot parent.
 
-\- [ ] Defer the Spring Cloud BOM until a Spring Cloud component is introduced; do not add unused platform dependencies in M1.
+\- [x] Defer the Spring Cloud BOM until a Spring Cloud component is introduced; do not add unused platform dependencies in M1.
 
-\- \[ ] Configure the Java compilation baseline.
+\- [x] Configure the Java compilation baseline for Java 25.
 
-\- \[ ] Generate Maven Wrapper.
+\- [x] Generate Maven Wrapper pinned to Maven 3.9.16.
 
-\- \[ ] Establish common build plugin configuration.
+\- [x] Inherit common build plugin management from the Spring Boot parent.
 
-\- \[ ] Validate dependency resolution.
+\- [x] Validate dependency resolution with the Maven Wrapper.
 
 
 

@@ -17,3 +17,15 @@ This log records repository state and completed development outcomes. A document
 ## Next
 
 Start M1 with a tool/version check, then create the root Maven parent and Maven Wrapper. Add the Identity Service as a child module after the parent build resolves dependencies. Follow Phase 4 / M1 in docs/DEVELOPMENT_ROADMAP.md.
+## 2026-12-09 — Maven root and Wrapper
+
+- Verified the local toolchain: Temurin Java 25.0.5.1, Maven 3.9.16, Git, and Docker Compose.
+- Created the root POM using Spring Boot 4.1.3 dependency and plugin management, with Java 25 and the com.nexus groupId.
+- Generated the Maven Wrapper using the only-script distribution, pinned to Maven 3.9.16.
+- Ran the Wrapper's non-recursive validate goal under Java 25; it passed.
+- Deferred Spring Cloud dependency management until the Gateway module is introduced.
+- The Identity Service module, Docker Compose setup, database, migrations, tests, and CI are not implemented yet.
+
+## Next
+
+Next create Docker Compose and the PostgreSQL database identity for Identity Service. Then add Identity as a child Maven module and build only its minimal Spring Boot shell. Do not implement login in M1.
