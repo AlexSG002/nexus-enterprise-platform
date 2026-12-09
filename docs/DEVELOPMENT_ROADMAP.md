@@ -606,23 +606,23 @@ Establish a reproducible development environment and create a minimal, executabl
 
 
 
-\- \[ ] Create the initial Docker Compose configuration.
+\- [x] Create the root Compose configuration for the local PostgreSQL service.
 
-\- \[ ] Configure the PostgreSQL instance.
+\- [x] Configure the pinned PostgreSQL 18.7 image, loopback-only port, health check, and persistent volume.
 
 \- [ ] Provision only the Identity Service database and database identity in M1; create other service databases with their respective services in later milestones.
 
-\- [ ] Configure the Identity Service database identity with least privilege.
+\- [x] Define the Identity Service database identity with least privilege in the first-start initialization script.
 
-\- [ ] Verify that the Identity Service database identity cannot access databases owned by other services; extend the check as services are added.
+\- [ ] After startup, verify that the Identity Service database identity is not a superuser and cannot create databases or roles; extend cross-service checks when other service databases exist.
 
-\- \[ ] Configure persistent volumes.
+\- [x] Configure a named persistent volume using the PostgreSQL 18 data mount path.
 
-\- \[ ] Create environment variable templates.
+\- [x] Create .env.example with placeholders for local-only credentials and the port.
 
-\- \[ ] Protect local credentials from source control.
+\- [x] Keep .env ignored by Git; only the placeholder template is tracked.
 
-\- \[ ] Configure infrastructure health checks.
+\- [x] Add a PostgreSQL readiness health check to Compose.
 
 
 

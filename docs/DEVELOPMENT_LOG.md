@@ -29,3 +29,15 @@ Start M1 with a tool/version check, then create the root Maven parent and Maven 
 ## Next
 
 Next create Docker Compose and the PostgreSQL database identity for Identity Service. Then add Identity as a child Maven module and build only its minimal Spring Boot shell. Do not implement login in M1.
+## 2026-12-09 — PostgreSQL Compose configuration
+
+- Added a PostgreSQL 18.7 Compose service, bound only to localhost.
+- Added a named persistent volume at the PostgreSQL 18 data mount path.
+- Added a first-start script that creates the Identity database and a non-superuser application role with no database/role creation privileges.
+- Added .env.example placeholders; .env remains excluded from Git.
+- Added a readiness health check and line-ending rules for cross-platform shell scripts.
+- docker compose config -q passed using the placeholder template. The database container has not been started, so the role and database have not yet been provisioned or runtime-verified.
+
+## Next
+
+Copy .env.example to .env, replace both placeholder passwords with different local secrets, then start PostgreSQL and verify that the container reports healthy.

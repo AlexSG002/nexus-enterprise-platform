@@ -4,24 +4,31 @@ NEXUS is a multi-tenant SaaS business management platform. Product and architect
 
 ## Current state
 
-The repository contains the planning documents, a root Maven parent POM, and the Maven Wrapper pinned to 3.9.16. It does not yet contain the Identity Service module, an Angular application, Docker Compose configuration, or a working CI pipeline.
+The repository has a root Maven parent and Wrapper, plus a validated Docker Compose configuration for local PostgreSQL. The database container has not been started yet. The Identity Service module, Angular application, and CI workflow are still pending.
 
-M1 — Reproducible Development Foundation is in progress. The root Maven parent and Wrapper are ready; the remaining work is the Identity Service shell, local PostgreSQL infrastructure, its first Flyway migration, integration checks, and CI.
+M1 — Reproducible Development Foundation is in progress. The next step is to create local credentials and start PostgreSQL; then we will add the Identity Service shell and its first Flyway migration.
 
 M1 does not implement user login or OAuth flows. Those are part of M2.
 
-## Starting M1
+## Start local PostgreSQL
 
-Work in this order:
+1. Copy .env.example to .env.
+2. Open .env and replace both CHANGE_ME_LOCAL_ONLY values with different local passwords. Keep .env private; Git ignores it.
+3. From the repository root, run docker compose config -q to check the Compose configuration.
+4. Run docker compose up -d to start PostgreSQL.
+5. Run docker compose ps to check that the container is healthy.
 
-1. Check the installed Java, Git, Docker, Docker Compose, and Maven versions against docs/architecture/TECHNOLOGY_STACK.md.
-2. Create the root Maven parent build and Maven Wrapper.
-3. Add the Identity Service as a module under services/identity-service.
-4. Add local PostgreSQL and the Identity Service database configuration.
-5. Make the service start, apply its first Flyway migration, and expose health checks.
-6. Add the applicable Testcontainers check and GitHub Actions workflow.
+The Compose file binds PostgreSQL to 127.0.0.1 on port 5432. The database is nexus_identity and the application role is nexus_identity_app. The administrator account is only for local database initialization; the future Identity Service must use the limited application role.
 
-The root POM can be checked with the Maven Wrapper using the non-recursive validate goal. Service startup commands will be documented after the Identity module exists. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
+The named Docker volume preserves database data when the container stops. docker compose down stops the container without deleting the data. The initialization script runs only when PostgreSQL initializes an empty data directory.
+
+## Next M1 work
+
+- Add Identity Service as a child Maven module under services/identity-service.
+- Connect it to PostgreSQL, add a Flyway migration, and expose health checks.
+- Add the relevant Testcontainers check and GitHub Actions workflow.
+
+The root Maven build can be checked with mvnw.cmd -N validate. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
 
 ## Documentation
 
