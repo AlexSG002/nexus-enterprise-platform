@@ -4,9 +4,9 @@ NEXUS is a multi-tenant SaaS business management platform. Product and architect
 
 ## Current state
 
-The repository has a root Maven parent and Wrapper, plus a validated Docker Compose configuration for local PostgreSQL. The database container has not been started yet. The Identity Service module, Angular application, and CI workflow are still pending.
+The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and application role have been provisioned; the role is not a superuser and cannot create databases or roles. The Identity Service module, Angular application, and CI workflow are still pending.
 
-M1 — Reproducible Development Foundation is in progress. The next step is to create local credentials and start PostgreSQL; then we will add the Identity Service shell and its first Flyway migration.
+M1 — Reproducible Development Foundation is in progress. PostgreSQL and the Identity database are ready. The next step is to add the minimal Identity Service shell and connect it to this database.
 
 M1 does not implement user login or OAuth flows. Those are part of M2.
 

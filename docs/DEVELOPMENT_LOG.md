@@ -41,3 +41,15 @@ Next create Docker Compose and the PostgreSQL database identity for Identity Ser
 ## Next
 
 Copy .env.example to .env, replace both placeholder passwords with different local secrets, then start PostgreSQL and verify that the container reports healthy.
+
+## 2026-12-10 — PostgreSQL started and permissions checked
+
+- The user ran docker compose up -d and reported that PostgreSQL 18.7 reached healthy status.
+- The user ran a database privilege query for nexus_identity_app.
+- Reported result: rolsuper, rolcreatedb, and rolcreaterole are false; the role can connect to nexus_identity and cannot connect to postgres.
+- This verifies local database provisioning and the initial application-role permissions; the Identity Service application itself has not been created.
+- No application code was changed.
+
+## Next
+
+Review the Identity Service responsibilities and create its minimal Maven/Spring Boot module as the next M1 implementation step, only after agreeing its structure.

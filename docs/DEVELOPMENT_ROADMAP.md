@@ -610,11 +610,11 @@ Establish a reproducible development environment and create a minimal, executabl
 
 \- [x] Configure the pinned PostgreSQL 18.7 image, loopback-only port, health check, and persistent volume.
 
-\- [ ] Provision only the Identity Service database and database identity in M1; create other service databases with their respective services in later milestones.
+\- [x] Provision the Identity Service database and database identity; add other service databases with their respective services in later milestones.
 
 \- [x] Define the Identity Service database identity with least privilege in the first-start initialization script.
 
-\- [ ] After startup, verify that the Identity Service database identity is not a superuser and cannot create databases or roles; extend cross-service checks when other service databases exist.
+\- [x] Verify the Identity Service role is not a superuser, cannot create databases or roles, can connect to its own database, and cannot connect to postgres; repeat cross-service checks when other service databases exist.
 
 \- [x] Configure a named persistent volume using the PostgreSQL 18 data mount path.
 
