@@ -630,7 +630,7 @@ Establish a reproducible development environment and create a minimal, executabl
 
 
 
-\- [ ] Create the Identity Service Maven module under services/identity-service as the first application module.
+\- [x] Add services/identity-service as a child Maven module and confirm that the Maven reactor validates both the root and Identity module.
 
 \- [ ] Initialize a minimal Spring Boot application in that module; do not build it as a separate project outside the root Maven build.
 

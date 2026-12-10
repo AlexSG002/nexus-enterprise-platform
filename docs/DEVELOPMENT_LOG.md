@@ -53,3 +53,14 @@ Copy .env.example to .env, replace both placeholder passwords with different loc
 ## Next
 
 Review the Identity Service responsibilities and create its minimal Maven/Spring Boot module as the next M1 implementation step, only after agreeing its structure.
+
+## 2026-12-10 — Identity Maven module registered
+
+- Added services/identity-service as a child module of the root Maven project.
+- The user ran mvnw validate; the reactor included the parent POM and Identity Service JAR module, and both reported SUCCESS.
+- The module currently contains its Maven POM only; there is no Spring Boot application class or service behavior yet.
+- No Java application code was added by this step.
+
+## Next
+
+Review the minimal Spring Boot application structure, then add it inside the existing module. Keep authentication, registration, and OAuth flows out of M1.

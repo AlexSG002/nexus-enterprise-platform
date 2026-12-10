@@ -4,9 +4,9 @@ NEXUS is a multi-tenant SaaS business management platform. Product and architect
 
 ## Current state
 
-The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and application role have been provisioned; the role is not a superuser and cannot create databases or roles. The Identity Service module, Angular application, and CI workflow are still pending.
+The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and application role have been provisioned; the role is not a superuser and cannot create databases or roles. The Identity Service Maven module is registered and validates in the Maven reactor, but it does not yet contain a Java application. Angular and CI are still pending.
 
-M1 — Reproducible Development Foundation is in progress. PostgreSQL and the Identity database are ready. The next step is to add the minimal Identity Service shell and connect it to this database.
+M1 — Reproducible Development Foundation is in progress. PostgreSQL and the Identity database are ready. The next step is to initialize the minimal Spring Boot application inside the existing Identity Service module and connect it to this database.
 
 M1 does not implement user login or OAuth flows. Those are part of M2.
 
@@ -24,11 +24,11 @@ The named Docker volume preserves database data when the container stops. docker
 
 ## Next M1 work
 
-- Add Identity Service as a child Maven module under services/identity-service.
+- Initialize a minimal Spring Boot application inside services/identity-service.
 - Connect it to PostgreSQL, add a Flyway migration, and expose health checks.
 - Add the relevant Testcontainers check and GitHub Actions workflow.
 
-The root Maven build can be checked with mvnw.cmd -N validate. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
+The Maven reactor, including all declared modules, can be checked from the repository root with mvnw.cmd validate. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
 
 ## Documentation
 
