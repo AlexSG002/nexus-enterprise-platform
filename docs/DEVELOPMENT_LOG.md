@@ -61,6 +61,16 @@ Review the Identity Service responsibilities and create its minimal Maven/Spring
 - The module currently contains its Maven POM only; there is no Spring Boot application class or service behavior yet.
 - No Java application code was added by this step.
 
+
+## 2026-12-10 — Executable Identity Service shell
+
+- Added the minimal Spring Boot application to the existing Identity Maven module, with WebMVC and Actuator.
+- The Identity module clean verify build completed successfully, and /actuator/health returned UP.
+- Updated the root Maven properties to Logback 1.6.8 and Tomcat 11.0.29 in response to dependency vulnerability findings.
+- Maven dependency trees confirmed Logback 1.6.8 and Tomcat 11.0.29. The Tomcat tree did not contain OpenWebBeans.
+- The service is not yet connected to PostgreSQL. Flyway, the first migration, persistence integration tests, and CI remain pending.
+- IntelliJ Package Checker findings should be refreshed. The Maven-resolved versions above are the verification evidence.
+
 ## Next
 
-Review the minimal Spring Boot application structure, then add it inside the existing module. Keep authentication, registration, and OAuth flows out of M1.
+Connect Identity Service to PostgreSQL with its least-privilege role, add Flyway V1 and schema validation, then cover startup and migration with Testcontainers before adding GitHub Actions.

@@ -632,9 +632,9 @@ Establish a reproducible development environment and create a minimal, executabl
 
 \- [x] Add services/identity-service as a child Maven module and confirm that the Maven reactor validates both the root and Identity module.
 
-\- [ ] Initialize a minimal Spring Boot application in that module; do not build it as a separate project outside the root Maven build.
+\- [x] Initialize a minimal Spring Boot application in that module. Keep it inside the root Maven build.
 
-\- [ ] Establish only the package skeleton needed for the initial application; add domain/use-case adapters when corresponding behavior is implemented.
+\- [x] Establish only the package skeleton needed for the initial application. Add domain and use-case adapters when corresponding behavior is implemented.
 
 \- \[ ] Configure database connectivity.
 
@@ -644,7 +644,7 @@ Establish a reproducible development environment and create a minimal, executabl
 
 \- \[ ] Configure Hibernate schema validation where applicable.
 
-\- \[ ] Configure Spring Boot Actuator.
+\- \[x] Configure Spring Boot Actuator.
 
 \- [ ] Add a startup/persistence integration check with Testcontainers for the initial migration; no authentication-flow tests are in scope yet.
 

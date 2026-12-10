@@ -4,9 +4,9 @@ NEXUS is a multi-tenant SaaS business management platform. Product and architect
 
 ## Current state
 
-The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and application role have been provisioned; the role is not a superuser and cannot create databases or roles. The Identity Service Maven module is registered and validates in the Maven reactor, but it does not yet contain a Java application. Angular and CI are still pending.
+The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and least-privilege application role have been provisioned. The Identity Service now has a minimal runnable Spring Boot application with WebMVC and Actuator. Its Maven clean verify build succeeded and /actuator/health returned UP. Maven resolves Logback 1.6.8 and Tomcat 11.0.29 after security dependency updates. The service is not yet connected to PostgreSQL. Angular and CI are still pending.
 
-M1 — Reproducible Development Foundation is in progress. PostgreSQL and the Identity database are ready. The next step is to initialize the minimal Spring Boot application inside the existing Identity Service module and connect it to this database.
+M1 — Reproducible Development Foundation is in progress. PostgreSQL, the Identity database, and the executable Identity Service shell are ready. The next step is to connect the service to PostgreSQL and add its initial Flyway migration.
 
 M1 does not implement user login or OAuth flows. Those are part of M2.
 
@@ -24,9 +24,9 @@ The named Docker volume preserves database data when the container stops. docker
 
 ## Next M1 work
 
-- Initialize a minimal Spring Boot application inside services/identity-service.
-- Connect it to PostgreSQL, add a Flyway migration, and expose health checks.
-- Add the relevant Testcontainers check and GitHub Actions workflow.
+- Connect Identity Service to PostgreSQL using its least-privilege application role.
+- Add the initial Flyway migration and Hibernate schema validation where applicable.
+- Add a Testcontainers persistence check and GitHub Actions workflow.
 
 The Maven reactor, including all declared modules, can be checked from the repository root with mvnw.cmd validate. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
 
