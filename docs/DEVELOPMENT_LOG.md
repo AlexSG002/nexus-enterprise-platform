@@ -74,3 +74,16 @@ Review the Identity Service responsibilities and create its minimal Maven/Spring
 ## Next
 
 Connect Identity Service to PostgreSQL with its least-privilege role, add Flyway V1 and schema validation, then cover startup and migration with Testcontainers before adding GitHub Actions.
+
+## 2026-12-11 — Identity connected to PostgreSQL
+
+- Added Spring Data JPA, Flyway, Flyway PostgreSQL support, and the PostgreSQL JDBC driver to the Identity module; the JDBC driver is runtime-scoped.
+- Pinned Hibernate ORM to 7.4.18.Final and PostgreSQL JDBC to 42.7.15 through root Maven properties after reviewing dependency vulnerability findings.
+- Configured the Identity datasource from environment variables, enabled Flyway, and set Hibernate schema handling to validate.
+- The user reported mvnw -pl services/identity-service clean verify succeeded after the persistence dependencies were added; Maven reported no test sources to run.
+- After configuring the datasource, the user started Identity and reported Actuator health UP, including database connectivity. Credentials remain in the local .env and are not documented or committed.
+- No versioned Flyway migration, Testcontainers persistence test, or CI workflow has been added yet.
+
+## Next
+
+Define the first Identity schema migration from the approved domain model, run it against the local database, and inspect its effects. Then add a Testcontainers migration/persistence check and GitHub Actions workflow.

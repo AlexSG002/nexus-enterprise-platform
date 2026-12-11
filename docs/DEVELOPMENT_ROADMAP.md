@@ -636,13 +636,13 @@ Establish a reproducible development environment and create a minimal, executabl
 
 \- [x] Establish only the package skeleton needed for the initial application. Add domain and use-case adapters when corresponding behavior is implemented.
 
-\- \[ ] Configure database connectivity.
+\- \[x] Configure database connectivity using the least-privilege application role and confirm startup health.
 
-\- \[ ] Configure Flyway.
+\- \[x] Configure Flyway with PostgreSQL support.
 
 \- \[ ] Create the first database migration.
 
-\- \[ ] Configure Hibernate schema validation where applicable.
+\- \[x] Enable Hibernate schema validation (ddl-auto: validate) where applicable.
 
 \- \[x] Configure Spring Boot Actuator.
 

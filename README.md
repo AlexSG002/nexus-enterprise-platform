@@ -4,9 +4,9 @@ NEXUS is a multi-tenant SaaS business management platform. Product and architect
 
 ## Current state
 
-The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and least-privilege application role have been provisioned. The Identity Service now has a minimal runnable Spring Boot application with WebMVC and Actuator. Its Maven clean verify build succeeded and /actuator/health returned UP. Maven resolves Logback 1.6.8 and Tomcat 11.0.29 after security dependency updates. The service is not yet connected to PostgreSQL. Angular and CI are still pending.
+The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and least-privilege application role have been provisioned. Identity now includes WebMVC, Actuator, Spring Data JPA, Flyway, and the PostgreSQL JDBC driver. Its datasource uses environment variables and the limited application role; Hibernate schema validation is enabled. The local service starts successfully, and Actuator reports UP, including the database health check. Maven resolves Logback 1.6.8, Tomcat 11.0.29, Hibernate 7.4.18.Final, and PostgreSQL JDBC 42.7.15 after dependency security updates. The first versioned Flyway migration, Testcontainers persistence test, and CI workflow are still pending.
 
-M1 — Reproducible Development Foundation is in progress. PostgreSQL, the Identity database, and the executable Identity Service shell are ready. The next step is to connect the service to PostgreSQL and add its initial Flyway migration.
+M1 — Reproducible Development Foundation is in progress. PostgreSQL, the Identity database, and the executable Identity Service shell are ready. Identity has connected to PostgreSQL using its limited application role. The next step is to add and verify the initial Flyway migration.
 
 M1 does not implement user login or OAuth flows. Those are part of M2.
 
@@ -24,8 +24,7 @@ The named Docker volume preserves database data when the container stops. docker
 
 ## Next M1 work
 
-- Connect Identity Service to PostgreSQL using its least-privilege application role.
-- Add the initial Flyway migration and Hibernate schema validation where applicable.
+- Add and verify the initial Flyway migration, then confirm the resulting schema.
 - Add a Testcontainers persistence check and GitHub Actions workflow.
 
 The Maven reactor, including all declared modules, can be checked from the repository root with mvnw.cmd validate. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
