@@ -632,21 +632,21 @@ Establish a reproducible development environment and create a minimal, executabl
 
 \- [x] Add services/identity-service as a child Maven module and confirm that the Maven reactor validates both the root and Identity module.
 
-\- [ ] Initialize a minimal Spring Boot application in that module; do not build it as a separate project outside the root Maven build.
+\- [x] Initialize a minimal Spring Boot application in that module. Keep it inside the root Maven build.
 
-\- [ ] Establish only the package skeleton needed for the initial application; add domain/use-case adapters when corresponding behavior is implemented.
+\- [x] Establish only the package skeleton needed for the initial application. Add domain and use-case adapters when corresponding behavior is implemented.
 
-\- \[ ] Configure database connectivity.
+\- \[x] Configure database connectivity using the least-privilege application role and confirm startup health.
 
-\- \[ ] Configure Flyway.
+\- \[x] Configure Flyway with PostgreSQL support.
 
-\- \[ ] Create the first database migration.
+\- \[x] Create and apply V1 to the local Identity database.
 
-\- \[ ] Configure Hibernate schema validation where applicable.
+\- \[x] Enable Hibernate schema validation (ddl-auto: validate) where applicable.
 
-\- \[ ] Configure Spring Boot Actuator.
+\- \[x] Configure Spring Boot Actuator.
 
-\- [ ] Add a startup/persistence integration check with Testcontainers for the initial migration; no authentication-flow tests are in scope yet.
+\- [x] Add and run a Testcontainers integration check for V1, the users table, and email uniqueness locally.
 
 
 
@@ -654,15 +654,15 @@ Establish a reproducible development environment and create a minimal, executabl
 
 
 
-\- \[ ] Configure GitHub Actions.
+\- \[x] Configure GitHub Actions.
 
-\- \[ ] Configure Maven Wrapper execution.
+\- \[x] Configure Maven Wrapper execution.
 
-\- \[ ] Configure automated compilation and tests.
+\- \[x] Configure automated compilation and tests.
 
-\- \[ ] Verify Testcontainers execution in CI.
+\- \[x] Verify Testcontainers execution in CI.
 
-\- \[ ] Document the build and startup commands.
+\- \[x] Document the build and startup commands.
 
 
 

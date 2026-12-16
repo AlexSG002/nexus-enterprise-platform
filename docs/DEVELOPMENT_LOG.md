@@ -61,6 +61,76 @@ Review the Identity Service responsibilities and create its minimal Maven/Spring
 - The module currently contains its Maven POM only; there is no Spring Boot application class or service behavior yet.
 - No Java application code was added by this step.
 
+
+## 2026-12-10 — Executable Identity Service shell
+
+- Added the minimal Spring Boot application to the existing Identity Maven module, with WebMVC and Actuator.
+- The Identity module clean verify build completed successfully, and /actuator/health returned UP.
+- Updated the root Maven properties to Logback 1.6.8 and Tomcat 11.0.29 in response to dependency vulnerability findings.
+- Maven dependency trees confirmed Logback 1.6.8 and Tomcat 11.0.29. The Tomcat tree did not contain OpenWebBeans.
+- The service is not yet connected to PostgreSQL. Flyway, the first migration, persistence integration tests, and CI remain pending.
+- IntelliJ Package Checker findings should be refreshed. The Maven-resolved versions above are the verification evidence.
+
 ## Next
 
-Review the minimal Spring Boot application structure, then add it inside the existing module. Keep authentication, registration, and OAuth flows out of M1.
+Connect Identity Service to PostgreSQL with its least-privilege role, add Flyway V1 and schema validation, then cover startup and migration with Testcontainers before adding GitHub Actions.
+
+## 2026-12-11 — Identity connected to PostgreSQL
+
+- Added Spring Data JPA, Flyway, Flyway PostgreSQL support, and the PostgreSQL JDBC driver to the Identity module; the JDBC driver is runtime-scoped.
+- Pinned Hibernate ORM to 7.4.18.Final and PostgreSQL JDBC to 42.7.15 through root Maven properties after reviewing dependency vulnerability findings.
+- Configured the Identity datasource from environment variables, enabled Flyway, and set Hibernate schema handling to validate.
+- The user reported mvnw -pl services/identity-service clean verify succeeded after the persistence dependencies were added; Maven reported no test sources to run.
+- After configuring the datasource, the user started Identity and reported Actuator health UP, including database connectivity. Credentials remain in the local .env and are not documented or committed.
+- No versioned Flyway migration, Testcontainers persistence test, or CI workflow has been added yet.
+
+## Next
+
+Define the first Identity schema migration from the approved domain model, run it against the local database, and inspect its effects. Then add a Testcontainers migration/persistence check and GitHub Actions workflow.
+
+## 2026-12-16 — Initial Identity migration
+
+- Added V1__create_users.sql with the global users table, account status check, and a unique index on lower(btrim(email)).
+- The local startup log reports that Flyway validated and applied one migration to the previously empty public schema, reaching version 1.
+- Hibernate initialized and Identity started on port 8080. No JPA repositories or entities are implemented yet.
+- The index enforces the proposed case-insensitive, trimmed email policy. Duplicate-email behavior has not yet been covered by an automated test.
+- The startup log also reports the default open-in-view warning. Revisit this setting when persistence mappings and web behavior are added.
+- Testcontainers and CI remain pending.
+
+## Next
+
+Add a Testcontainers integration test that starts PostgreSQL, runs Flyway V1, and verifies the schema and email uniqueness. Then configure GitHub Actions.
+
+## 2026-12-16 — Identity migration integration tests
+
+- Added IdentityMigrationTest using Spring Boot, Testcontainers, and PostgreSQL 18.7.
+- Verified that Flyway recorded V1, the users table exists, and equivalent emails are rejected by the unique index.
+- The local Maven clean verify run reported 3 tests, 0 failures, 0 errors, 0 skipped, and BUILD SUCCESS.
+- Added test dependencies, excluded JSONassert and its android-json dependency, and resolved Commons Codec 1.23.0 and Objenesis 3.6.
+- GitHub Actions and verification of the tests in CI remain pending.
+
+## Next
+
+Configure GitHub Actions to run the Maven Wrapper build and Testcontainers tests. Then review the M1 acceptance criteria.
+
+## 2026-12-16 — GitHub Actions configuration
+
+- Added ci.yml to build and verify the Maven project on pushes to main and pull requests targeting main.
+- Configured Java 25, Maven caching, and the Maven Wrapper on an Ubuntu runner.
+- The local full-reactor clean verify run reported 3 tests passing and BUILD SUCCESS.
+- The workflow has not yet been verified on GitHub Actions. The local build does not execute the workflow.
+
+## Next
+
+Push the feature branch and open a pull request to main. Check the GitHub Actions result, then review the remaining M1 acceptance criteria.
+
+## 2026-12-16 — M1 CI verification
+
+- GitHub Actions run 49844640283 passed on pull request 1 at commit 9497275.
+- The Ubuntu job started PostgreSQL 18.7 through Testcontainers, applied Flyway V1, and reported 3 tests passing with BUILD SUCCESS.
+- Added local build and Identity startup instructions to the README.
+- The final pull request checks and merge remain pending after this documentation update.
+
+## Next
+
+Confirm the final pull request checks, merge the feature branch, and begin M2 Identity planning.
