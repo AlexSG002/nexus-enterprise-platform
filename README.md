@@ -4,11 +4,11 @@ NEXUS is a multi-tenant SaaS business management platform. Product and architect
 
 ## Current state
 
-The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and least-privilege application role have been provisioned. Identity now includes WebMVC, Actuator, Spring Data JPA, Flyway, and the PostgreSQL JDBC driver. Its datasource uses environment variables and the limited application role; Hibernate schema validation is enabled. The local service starts successfully, and Actuator reports UP, including the database health check. Maven resolves Logback 1.6.8, Tomcat 11.0.29, Hibernate 7.4.18.Final, and PostgreSQL JDBC 42.7.15 after dependency security updates. Flyway V1 creates the users table and was applied locally. The Testcontainers integration test passed locally for V1, the users table, and equivalent email rejection. GitHub Actions passed the Maven build and all three Testcontainers tests on the feature pull request.
+M1 established the Maven parent and Wrapper, local PostgreSQL 18.7 with a limited Identity application role, an executable Identity Service, Flyway V1, and CI. The Identity service connects to PostgreSQL and reports UP locally. The migration and email uniqueness were verified with Testcontainers, and the M1 pull request checks passed.
 
-M1 — Reproducible Development Foundation is in progress. PostgreSQL, the Identity database, and the executable Identity Service shell are ready. Identity has connected to PostgreSQL using its limited application role. The initial Flyway migration has been applied locally. The migration has been verified locally with Testcontainers. The workflow passed on the feature pull request. M1 is ready for final review and integration.
+M2 is in progress on the identity security feasibility branch. The Identity module includes the Spring OAuth2 Authorization Server starter. Test-only configuration and tests verify a confidential BFF client, mandatory PKCE, rejection of missing challenges and incorrect verifiers, and a successful S256 code exchange. The latest reported module build passed 9 tests. The exchange uses opaque test tokens and a simulated user.
 
-M1 does not implement user login or OAuth flows. Those are part of M2.
+Production authorization configuration, real login, OIDC, signed JWTs, persistent authorizations, and refresh-token reuse and revocation guarantees remain pending.
 
 ## Start local PostgreSQL
 
@@ -35,11 +35,11 @@ Start PostgreSQL with docker compose up -d. Set the Identity database password t
 
 Check http://localhost:8080/actuator/health. After stopping Identity with Ctrl+C, clear the session variable with $env:IDENTITY_DB_PASSWORD = $null.
 
-## Next M1 work
+## Next M2 work
 
-- Confirm the final pull request checks and integrate M1. Then begin M2 Identity work.
+Continue Phase 5 security feasibility in docs/DEVELOPMENT_ROADMAP.md. Evaluate OIDC and RS256 signing with test keys, then authorization persistence and refresh-token lifecycle guarantees.
 
-The Maven reactor, including all declared modules, can be checked from the repository root with mvnw.cmd validate. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
+The Maven reactor can be checked from the repository root with mvnw.cmd validate.
 
 ## Documentation workflow
 

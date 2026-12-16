@@ -134,3 +134,15 @@ Push the feature branch and open a pull request to main. Check the GitHub Action
 ## Next
 
 Confirm the final pull request checks, merge the feature branch, and begin M2 Identity planning.
+
+## 2026-12-16 — M2 PKCE feasibility
+
+- Added the Spring OAuth2 Authorization Server starter to Identity and test-scoped Spring Security support.
+- Added a test-only confidential BFF client requiring PKCE, with a five-minute opaque access token and refresh-token rotation configured.
+- Verified OAuth2 metadata, rejection of missing PKCE, issuance of an authorization code with S256, successful code exchange, and rejection of an incorrect verifier.
+- The reported module clean verify run passed 9 tests with no failures, errors, or skips. PostgreSQL tests use Testcontainers.
+- The authorization tests use a simulated user and test-only security configuration. OIDC, signed JWTs, production login, durable authorization storage, and refresh-token reuse detection remain unverified.
+
+## Next
+
+Continue the Phase 5 feasibility work with OIDC and RS256 signing, followed by persistence, refresh-token lifecycle and revocation tests. Keep production credentials and signing keys out of the repository.

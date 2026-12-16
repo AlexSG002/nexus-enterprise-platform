@@ -234,7 +234,7 @@ Future capabilities must be evaluated according to actual requirements.
 
 | 4 | Infrastructure Setup | Planned |
 
-| 5 | Identity Service | Planned |
+| 5 | Identity Service | In progress |
 
 | 6 | Organization Service | Planned |
 
@@ -728,7 +728,7 @@ M1 excludes functional authentication/login, organization RBAC, Gateway/BFF impl
 
 
 
-\*\*Status:\*\* Planned.
+\*\*Status:\*\* In progress.
 
 
 
@@ -766,7 +766,7 @@ Implement global user identity, account lifecycle, authentication, and authoriza
 
 \- \[ ] Validate the selected Spring authorization server implementation.
 
-\- \[ ] Verify Authorization Code Flow with PKCE.
+- [x] Verify Authorization Code Flow with PKCE in test-only configuration (S256, missing challenge and incorrect verifier).
 
 \- \[ ] Evaluate persistent OAuth authorization storage.
 
@@ -3036,3 +3036,10 @@ The project prioritizes engineering quality and demonstrable business functional
 
 The ultimate goal is to deliver a technically credible software platform that demonstrates practical full-stack development, backend engineering, distributed systems, and software architecture capabilities.
 
+
+
+## M2 progress — 2026-12-16
+
+PKCE feasibility was verified in the test environment. The module clean verify reported 9 passing tests. The tests use a simulated user, an in-memory client and opaque access tokens.
+
+The remaining feasibility work includes OIDC and RS256 signing, persistent authorization storage, refresh-token reuse detection and account/session revocation semantics. Production authentication and security configuration remain pending.
