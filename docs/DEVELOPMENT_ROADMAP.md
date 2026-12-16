@@ -660,9 +660,9 @@ Establish a reproducible development environment and create a minimal, executabl
 
 \- \[x] Configure automated compilation and tests.
 
-\- \[ ] Verify Testcontainers execution in CI.
+\- \[x] Verify Testcontainers execution in CI.
 
-\- \[ ] Document the build and startup commands.
+\- \[x] Document the build and startup commands.
 
 
 

@@ -123,3 +123,14 @@ Configure GitHub Actions to run the Maven Wrapper build and Testcontainers tests
 ## Next
 
 Push the feature branch and open a pull request to main. Check the GitHub Actions result, then review the remaining M1 acceptance criteria.
+
+## 2026-12-16 — M1 CI verification
+
+- GitHub Actions run 49844640283 passed on pull request 1 at commit 9497275.
+- The Ubuntu job started PostgreSQL 18.7 through Testcontainers, applied Flyway V1, and reported 3 tests passing with BUILD SUCCESS.
+- Added local build and Identity startup instructions to the README.
+- The final pull request checks and merge remain pending after this documentation update.
+
+## Next
+
+Confirm the final pull request checks, merge the feature branch, and begin M2 Identity planning.
