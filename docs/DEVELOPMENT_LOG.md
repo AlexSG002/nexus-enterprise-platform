@@ -87,3 +87,16 @@ Connect Identity Service to PostgreSQL with its least-privilege role, add Flyway
 ## Next
 
 Define the first Identity schema migration from the approved domain model, run it against the local database, and inspect its effects. Then add a Testcontainers migration/persistence check and GitHub Actions workflow.
+
+## 2026-12-16 — Initial Identity migration
+
+- Added V1__create_users.sql with the global users table, account status check, and a unique index on lower(btrim(email)).
+- The local startup log reports that Flyway validated and applied one migration to the previously empty public schema, reaching version 1.
+- Hibernate initialized and Identity started on port 8080. No JPA repositories or entities are implemented yet.
+- The index enforces the proposed case-insensitive, trimmed email policy. Duplicate-email behavior has not yet been covered by an automated test.
+- The startup log also reports the default open-in-view warning. Revisit this setting when persistence mappings and web behavior are added.
+- Testcontainers and CI remain pending.
+
+## Next
+
+Add a Testcontainers integration test that starts PostgreSQL, runs Flyway V1, and verifies the schema and email uniqueness. Then configure GitHub Actions.

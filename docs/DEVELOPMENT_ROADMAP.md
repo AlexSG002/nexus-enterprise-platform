@@ -640,7 +640,7 @@ Establish a reproducible development environment and create a minimal, executabl
 
 \- \[x] Configure Flyway with PostgreSQL support.
 
-\- \[ ] Create the first database migration.
+\- \[x] Create and apply V1 to the local Identity database.
 
 \- \[x] Enable Hibernate schema validation (ddl-auto: validate) where applicable.
 
