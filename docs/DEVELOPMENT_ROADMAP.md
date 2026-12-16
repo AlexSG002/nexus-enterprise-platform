@@ -646,7 +646,7 @@ Establish a reproducible development environment and create a minimal, executabl
 
 \- \[x] Configure Spring Boot Actuator.
 
-\- [ ] Add a startup/persistence integration check with Testcontainers for the initial migration; no authentication-flow tests are in scope yet.
+\- [x] Add and run a Testcontainers integration check for V1, the users table, and email uniqueness locally.
 
 
 

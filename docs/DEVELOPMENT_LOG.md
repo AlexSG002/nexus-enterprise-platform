@@ -100,3 +100,15 @@ Define the first Identity schema migration from the approved domain model, run i
 ## Next
 
 Add a Testcontainers integration test that starts PostgreSQL, runs Flyway V1, and verifies the schema and email uniqueness. Then configure GitHub Actions.
+
+## 2026-12-16 — Identity migration integration tests
+
+- Added IdentityMigrationTest using Spring Boot, Testcontainers, and PostgreSQL 18.7.
+- Verified that Flyway recorded V1, the users table exists, and equivalent emails are rejected by the unique index.
+- The local Maven clean verify run reported 3 tests, 0 failures, 0 errors, 0 skipped, and BUILD SUCCESS.
+- Added test dependencies, excluded JSONassert and its android-json dependency, and resolved Commons Codec 1.23.0 and Objenesis 3.6.
+- GitHub Actions and verification of the tests in CI remain pending.
+
+## Next
+
+Configure GitHub Actions to run the Maven Wrapper build and Testcontainers tests. Then review the M1 acceptance criteria.
