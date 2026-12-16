@@ -4,9 +4,9 @@ NEXUS is a multi-tenant SaaS business management platform. Product and architect
 
 ## Current state
 
-The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and least-privilege application role have been provisioned. Identity now includes WebMVC, Actuator, Spring Data JPA, Flyway, and the PostgreSQL JDBC driver. Its datasource uses environment variables and the limited application role; Hibernate schema validation is enabled. The local service starts successfully, and Actuator reports UP, including the database health check. Maven resolves Logback 1.6.8, Tomcat 11.0.29, Hibernate 7.4.18.Final, and PostgreSQL JDBC 42.7.15 after dependency security updates. Flyway V1 creates the users table and was applied locally. The Testcontainers integration test passed locally for V1, the users table, and equivalent email rejection. CI is still pending.
+The repository has a root Maven parent and Wrapper, plus a Docker Compose PostgreSQL 18.7 container reported healthy. The Identity database and least-privilege application role have been provisioned. Identity now includes WebMVC, Actuator, Spring Data JPA, Flyway, and the PostgreSQL JDBC driver. Its datasource uses environment variables and the limited application role; Hibernate schema validation is enabled. The local service starts successfully, and Actuator reports UP, including the database health check. Maven resolves Logback 1.6.8, Tomcat 11.0.29, Hibernate 7.4.18.Final, and PostgreSQL JDBC 42.7.15 after dependency security updates. Flyway V1 creates the users table and was applied locally. The Testcontainers integration test passed locally for V1, the users table, and equivalent email rejection. The GitHub Actions workflow is configured and awaits its first remote run.
 
-M1 — Reproducible Development Foundation is in progress. PostgreSQL, the Identity database, and the executable Identity Service shell are ready. Identity has connected to PostgreSQL using its limited application role. The initial Flyway migration has been applied locally. The migration has been verified locally with Testcontainers. The next step is to configure CI.
+M1 — Reproducible Development Foundation is in progress. PostgreSQL, the Identity database, and the executable Identity Service shell are ready. Identity has connected to PostgreSQL using its limited application role. The initial Flyway migration has been applied locally. The migration has been verified locally with Testcontainers. The next step is to verify the configured workflow in GitHub Actions.
 
 M1 does not implement user login or OAuth flows. Those are part of M2.
 
@@ -24,7 +24,7 @@ The named Docker volume preserves database data when the container stops. docker
 
 ## Next M1 work
 
-- Configure GitHub Actions to run the Maven build and integration tests.
+- Verify the GitHub Actions build and Testcontainers tests on a pull request.
 
 The Maven reactor, including all declared modules, can be checked from the repository root with mvnw.cmd validate. The detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md, Phase 4 / M1.
 

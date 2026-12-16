@@ -112,3 +112,14 @@ Add a Testcontainers integration test that starts PostgreSQL, runs Flyway V1, an
 ## Next
 
 Configure GitHub Actions to run the Maven Wrapper build and Testcontainers tests. Then review the M1 acceptance criteria.
+
+## 2026-12-16 — GitHub Actions configuration
+
+- Added ci.yml to build and verify the Maven project on pushes to main and pull requests targeting main.
+- Configured Java 25, Maven caching, and the Maven Wrapper on an Ubuntu runner.
+- The local full-reactor clean verify run reported 3 tests passing and BUILD SUCCESS.
+- The workflow has not yet been verified on GitHub Actions. The local build does not execute the workflow.
+
+## Next
+
+Push the feature branch and open a pull request to main. Check the GitHub Actions result, then review the remaining M1 acceptance criteria.

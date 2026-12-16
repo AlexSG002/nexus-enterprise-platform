@@ -654,11 +654,11 @@ Establish a reproducible development environment and create a minimal, executabl
 
 
 
-\- \[ ] Configure GitHub Actions.
+\- \[x] Configure GitHub Actions.
 
-\- \[ ] Configure Maven Wrapper execution.
+\- \[x] Configure Maven Wrapper execution.
 
-\- \[ ] Configure automated compilation and tests.
+\- \[x] Configure automated compilation and tests.
 
 \- \[ ] Verify Testcontainers execution in CI.
 
